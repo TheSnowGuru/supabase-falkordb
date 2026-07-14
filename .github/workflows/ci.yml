@@ -1,0 +1,21 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Rust
+        run: |
+          rustup target add wasm32-unknown-unknown
+          cargo install cargo-component --locked
+      - name: Verify Wasm FDW
+        run: |
+          cargo component build --target wasm32-unknown-unknown
+          cargo test
+        working-directory: .

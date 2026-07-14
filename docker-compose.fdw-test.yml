@@ -1,0 +1,17 @@
+# Minimal FalkorDB stack for local FDW integration smoke tests.
+# Used by: ./scripts/verify-fdw.sh --start-falkordb --integration
+#
+# The Browser REST API is exposed on :3000; the wrapper talks to that endpoint.
+
+services:
+  falkordb:
+    image: falkordb/falkordb:latest
+    ports:
+      - "6379:6379"
+      - "3000:3000"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s

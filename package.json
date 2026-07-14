@@ -1,0 +1,10 @@
+{
+  "name": "supabase-falkordb",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Public mirror of supabase connector — see monorepo for development",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TheSnowGuru/supabase-falkordb.git"
+  }
+}

@@ -1,0 +1,29 @@
+[package]
+name = "falkordb_fdw"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Supabase Wasm Foreign Data Wrapper for FalkorDB graph database"
+repository = "https://github.com/TheSnowGuru/supabase-falkordb"
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+strip = "debuginfo"
+lto = true
+
+[dependencies]
+wit-bindgen-rt = "0.41.0"
+serde_json = "1.0"
+
+[package.metadata.component]
+package = "falkordb:falkordb-fdw"
+
+[package.metadata.component.dependencies]
+
+[package.metadata.component.target]
+path = "wit"
+
+[package.metadata.component.target.dependencies]
+"supabase:wrappers" = { path = "./supabase-wrappers-wit" }
